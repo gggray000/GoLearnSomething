@@ -97,6 +97,7 @@ func (a *Agent) executeTool(id, name string, input json.RawMessage) anthropic.Co
 	if err != nil {
 		return anthropic.NewToolResultBlock(id, err.Error(), true)
 	}
+	//fmt.Printf("\u001b[92mtool output\u001b[0m: %s\n", response)
 	return anthropic.NewToolResultBlock(id, response, false)
 }
 
@@ -142,6 +143,7 @@ func main() {
 
 	tools := []tool.ToolDefinition{
 		tool.ReadFileDefinition,
+		tool.ListFilesDefinition,
 	}
 	agent := NewAgent(&client, getUserMessage, tools)
 	err := agent.Run(context.Background())
