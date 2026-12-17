@@ -91,13 +91,12 @@ func (a *Agent) executeTool(id, name string, input json.RawMessage) anthropic.Co
 	if !found {
 		return anthropic.NewToolResultBlock(id, "tool not found", true)
 	}
-
 	fmt.Printf("\u001b[92mtool\u001b[0m: %s(%s)\n", name, input)
 	response, err := toolDef.Function(input)
 	if err != nil {
 		return anthropic.NewToolResultBlock(id, err.Error(), true)
 	}
-	//fmt.Printf("\u001b[92mtool output\u001b[0m: %s\n", response)
+	fmt.Printf("\u001b[91mtool output\u001b[0m: %s\n", response)
 	return anthropic.NewToolResultBlock(id, response, false)
 }
 
@@ -144,6 +143,7 @@ func main() {
 	tools := []tool.ToolDefinition{
 		tool.ReadFileDefinition,
 		tool.ListFilesDefinition,
+		tool.EditFileDefinition,
 	}
 	agent := NewAgent(&client, getUserMessage, tools)
 	err := agent.Run(context.Background())
